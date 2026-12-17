@@ -120,6 +120,29 @@ td{font-variant-numeric:tabular-nums}
 .aviso-regras{color:var(--suave);font-size:.95rem;margin:18px 0 0}
 
 .tela{position:relative;width:100%;max-width:100%;min-height:260px;border:1px solid var(--linha-forte);border-radius:10px;background:#0b1018;overflow:hidden;display:grid;place-items:center}
+[hidden]{display:none !important}
+.hub{max-width:1120px;margin:0 auto;padding:16px 12px 6px}
+@media (min-width:760px){.hub{padding:28px 20px 10px}}
+.hub h2{font:800 1.6rem/1 var(--titulo);margin:0 0 14px;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:760px;margin:0 auto}
+@media (min-width:760px){.cards{gap:18px}}
+.card-jogo{display:flex;flex-direction:column;gap:8px;min-width:0;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:center}
+.card-arte{position:relative;display:block;aspect-ratio:3/4;border-radius:8px;overflow:hidden;border:1px solid var(--linha-forte);background:#0b1018}
+.card-arte svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.placa{display:block;background:#151b26;border:1px solid var(--linha);border-radius:6px;padding:8px 4px 7px;font:800 1.05rem/1.05 var(--titulo);color:var(--suave)}
+.dica-card{display:block;min-height:1.2em;font-size:.8rem;color:var(--ciano-claro)}
+.card-jogo.ativo{cursor:pointer}
+.card-jogo.ativo .card-arte{border-color:var(--ciano);box-shadow:0 0 26px -8px rgba(34,211,238,.7)}
+.card-jogo.ativo .placa{color:var(--texto);border-color:var(--ciano);background:#0e3a47}
+.card-jogo.ativo:hover .card-arte{box-shadow:0 0 30px -4px rgba(34,211,238,.85)}
+@media (prefers-reduced-motion:no-preference){
+  .card-jogo.ativo .card-arte{transition:transform .18s,box-shadow .18s}
+  .card-jogo.ativo:hover .card-arte{transform:translateY(-3px)}
+}
+.card-jogo.travado .placa{opacity:.7}
+.bloqueio{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(7,9,13,.62);color:var(--texto);font-size:.78rem;font-weight:600;text-align:center;padding:0 6px}
+.cadeado{width:32px;height:32px}
+.botao.suave{background:#0b1d25;border-color:#2a3240;color:var(--claro)}
 .jogo-topo{max-width:1120px;margin:0 auto;padding:12px 12px 0;scroll-margin-top:70px}
 @media (min-width:760px){.jogo-topo{padding:20px 20px 0}}
 .jogo-topo .tela,.jogo-topo .barra-jogo{max-width:1040px;margin-left:auto;margin-right:auto}
@@ -252,17 +275,83 @@ footer{border-top:1px solid var(--linha-forte);background:#0f141c}
       <span>Bomb Heroes</span>
     </a>
     <nav aria-label="Principal">
+      <a href="#jogos">Jogos</a>
       <a href="#como">Como funciona</a>
       <a href="#herois">Heróis</a>
       <a href="#chances">Chances</a>
-      <a href="#jogar">Jogar</a>
       <a href="#novidades">Novidades</a>
     </nav>
   </div>
 </header>
 
 <main id="conteudo">
-  <section class="jogo-topo" id="jogar" aria-label="Jogo">
+  <section class="hub" id="jogos" aria-labelledby="t-jogos">
+    <h2 id="t-jogos">Escolha seu jogo</h2>
+    <div class="cards">
+
+      <div class="card-jogo travado" role="group" aria-label="Aventura, em preparação">
+        <div class="card-arte">
+          <svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="120" height="160" fill="#141a33"/>
+            <circle cx="88" cy="36" r="14" fill="#fde68a" opacity=".85"/>
+            <path d="M0 118L26 72L48 100L76 58L120 112V160H0Z" fill="#1f2547"/>
+            <path d="M0 132L30 96L56 120L84 86L120 126V160H0Z" fill="#262d5c" opacity=".85"/>
+            <rect y="128" width="120" height="32" fill="url(#piso)"/>
+            <circle cx="52" cy="112" r="20" fill="#fde68a" opacity=".08"/>
+            <use href="#heroi" transform="translate(52,124) scale(1.7)" style="--esc:#085041;--med:#0F6E56;--sec:#1D9E75;--bri:#22d3ee"/>
+          </svg>
+          <div class="bloqueio"><svg class="cadeado" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#e5e7eb" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="11" width="15" height="11" rx="2.5" fill="#e5e7eb"/><circle cx="12" cy="16" r="1.8" fill="#0c1017"/><rect x="11.2" y="16" width="1.6" height="3.4" rx=".8" fill="#0c1017"/></svg><span>Em preparação</span></div>
+        </div>
+        <span class="placa">Aventura</span>
+        <span class="dica-card"></span>
+      </div>
+
+      <button type="button" class="card-jogo ativo" id="card-tesouro" aria-label="Jogar Caça ao Tesouro">
+        <span class="card-arte">
+          <svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="120" height="160" fill="#0b1018"/>
+            <circle cx="60" cy="86" r="62" fill="#22d3ee" opacity=".07"/>
+            <circle cx="60" cy="92" r="38" fill="#fbbf24" opacity=".10"/>
+            <rect y="96" width="120" height="64" fill="url(#piso)" opacity=".9"/>
+            <path d="M60 100L18 20M60 100L40 10M60 100L80 10M60 100L102 20" stroke="#fde68a" stroke-width="2" opacity=".12"/>
+            <g transform="translate(60,32)">
+              <circle cy="3" r="7" fill="#1c1f26" stroke="#3a4150"/>
+              <rect x="-3" y="-6" width="6" height="3" fill="#6b7280"/>
+              <path d="M2 -6Q7 -11 10 -9" fill="none" stroke="#a3a3a3" stroke-width="1.4"/>
+              <circle cx="10" cy="-9" r="2.4" fill="#fde047"/>
+            </g>
+            <use href="#heroi" transform="translate(32,62) scale(2.1)" style="--esc:#085041;--med:#0F6E56;--sec:#1D9E75;--bri:#22d3ee"/>
+            <use href="#heroi" transform="translate(90,66) scale(1.8)" style="--esc:#3C3489;--med:#534AB7;--sec:#EF9F27;--bri:#fbbf24"/>
+            <use href="#bau" transform="translate(22,84) scale(2.4)"/>
+            <g fill="#fbbf24" stroke="#b45309" stroke-width="1"><circle cx="44" cy="88" r="4"/><circle cx="78" cy="86" r="4.5"/><circle cx="60" cy="82" r="3.5"/></g>
+            <path d="M60 70v8M56 74h8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="placa">Caça ao Tesouro</span>
+        <span class="dica-card">Toque para jogar</span>
+      </button>
+
+      <div class="card-jogo travado" role="group" aria-label="Batalha, em preparação">
+        <div class="card-arte">
+          <svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="120" height="160" fill="#1c0f12"/>
+            <circle cx="60" cy="92" r="52" fill="#f97316" opacity=".09"/>
+            <rect y="112" width="120" height="48" fill="url(#piso)"/>
+            <use href="#heroi" transform="translate(30,92) scale(1.9)" style="--esc:#085041;--med:#0F6E56;--sec:#1D9E75;--bri:#22d3ee"/>
+            <use href="#heroi" transform="translate(92,92) scale(1.9)" style="--esc:#791F1F;--med:#A32D2D;--sec:#FAC775;--bri:#fb923c;--aura:inline;--chifres:inline;--crista:none"/>
+            <polygon points="60.0,68.0 64.6,82.9 78.4,75.6 71.1,89.4 86.0,94.0 71.1,98.6 78.4,112.4 64.6,105.1 60.0,120.0 55.4,105.1 41.6,112.4 48.9,98.6 34.0,94.0 48.9,89.4 41.6,75.6 55.4,82.9" fill="#fb923c"/>
+            <polygon points="60.0,79.0 62.7,87.5 70.6,83.4 66.5,91.3 75.0,94.0 66.5,96.7 70.6,104.6 62.7,100.5 60.0,109.0 57.3,100.5 49.4,104.6 53.5,96.7 45.0,94.0 53.5,91.3 49.4,83.4 57.3,87.5" fill="#fde047"/>
+          </svg>
+          <div class="bloqueio"><svg class="cadeado" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#e5e7eb" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="11" width="15" height="11" rx="2.5" fill="#e5e7eb"/><circle cx="12" cy="16" r="1.8" fill="#0c1017"/><rect x="11.2" y="16" width="1.6" height="3.4" rx=".8" fill="#0c1017"/></svg><span>Em preparação</span></div>
+        </div>
+        <span class="placa">Batalha</span>
+        <span class="dica-card"></span>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="jogo-topo" id="jogar" aria-label="Jogo" hidden>
     <div class="tela" id="tela-jogo">
       <div class="aviso" id="aviso-jogo">
         <svg viewBox="0 0 128 128" aria-hidden="true">
@@ -518,32 +607,30 @@ footer{border-top:1px solid var(--linha-forte);background:#0f141c}
 </footer>
 
 <script>
-/* COMO LIGAR O JOGO NA PÁGINA
-
-   Opção 1 (recomendada): o jogo roda DENTRO desta página.
-   Cole em JOGO_URL o endereço de incorporação do itch.io
-   (no itch.io: Edit game > Distribute > Embed game).
-   Exemplo: var JOGO_URL = "https://itch.io/embed-upload/1234567?color=0c1017";
-
-   Opção 2: só um botão que leva ao jogo em outra página.
-   Cole em LINK_JOGO o endereço da página do jogo.
-
-   Se os dois estiverem vazios, a página mostra "em preparação". */
+/* ENDEREÇO DO JOGO "Caça ao Tesouro"
+   Cole aqui o endereço de incorporação do itch.io (Edit game > Distribute > Embed game).
+   Se estiver vazio, o cartão do jogo não faz nada. */
 var JOGO_URL = "https://itch.io/embed-upload/20679792?color=0c1017";
 
-/* true: o jogo começa a carregar assim que o site abre.
-   false: só carrega quando a pessoa toca em "Iniciar jogo" (gasta menos internet). */
-var INICIAR_AUTOMATICO = true;
-var LINK_JOGO = "";
-
 (function () {
+  var hub = document.getElementById("jogos");
+  var areaJogo = document.getElementById("jogar");
   var tela = document.getElementById("tela-jogo");
-  var aviso = document.getElementById("aviso-jogo");
+  var cartao = document.getElementById("card-tesouro");
+  var avisoInicial = tela ? tela.innerHTML : "";
+  var barra = null;
   var jogoCarregado = false;
 
   function criarBarraDoJogo() {
-    var barra = document.createElement("div");
+    barra = document.createElement("div");
     barra.className = "barra-jogo";
+
+    var voltar = document.createElement("button");
+    voltar.type = "button";
+    voltar.className = "botao suave botao-simples";
+    voltar.textContent = "Voltar aos jogos";
+    voltar.addEventListener("click", voltarAosJogos);
+
     var cheia = document.createElement("button");
     cheia.type = "button";
     cheia.className = "botao botao-simples";
@@ -560,9 +647,12 @@ var LINK_JOGO = "";
         }).catch(function () {});
       }
     });
+
     var dica = document.createElement("p");
     dica.textContent = "No celular, deite o aparelho. No iPhone, só deitar já ajuda.";
+
     barra.appendChild(cheia);
+    barra.appendChild(voltar);
     barra.appendChild(dica);
     tela.parentNode.insertBefore(barra, tela.nextSibling);
   }
@@ -572,7 +662,7 @@ var LINK_JOGO = "";
     jogoCarregado = true;
     var quadro = document.createElement("iframe");
     quadro.src = JOGO_URL;
-    quadro.title = "Bomb Heroes";
+    quadro.title = "Bomb Heroes, Caça ao Tesouro";
     quadro.allow = "autoplay; fullscreen; gamepad";
     quadro.allowFullscreen = true;
     quadro.setAttribute("scrolling", "no");
@@ -582,44 +672,32 @@ var LINK_JOGO = "";
     criarBarraDoJogo();
   }
 
-  if (JOGO_URL && tela && aviso) {
-    var titulo = aviso.querySelector("strong");
-    var texto = aviso.querySelector("p");
-    if (titulo) { titulo.textContent = "Bomb Heroes"; }
-    if (texto) { texto.textContent = "Toque no botão para carregar o jogo aqui mesmo."; }
-    var iniciar = document.createElement("button");
-    iniciar.type = "button";
-    iniciar.className = "botao";
-    iniciar.textContent = "Iniciar jogo";
-    iniciar.style.marginTop = "18px";
-    iniciar.style.cursor = "pointer";
-    iniciar.addEventListener("click", carregarJogo);
-    aviso.appendChild(iniciar);
-    var atalhos = document.querySelectorAll("a.botao[href='#jogar']");
-    for (var a = 0; a < atalhos.length; a++) {
-      atalhos[a].addEventListener("click", function () { setTimeout(carregarJogo, 150); });
+  function descarregarJogo() {
+    if (barra && barra.parentNode) { barra.parentNode.removeChild(barra); }
+    barra = null;
+    if (tela) {
+      tela.classList.remove("jogando");
+      tela.innerHTML = avisoInicial;
     }
-    if (INICIAR_AUTOMATICO) { carregarJogo(); }
-  } else if (LINK_JOGO && tela && aviso) {
-    var tit = aviso.querySelector("strong");
-    var txt = aviso.querySelector("p");
-    if (tit) { tit.textContent = "O jogo está no ar"; }
-    if (txt) { txt.textContent = "Ele abre em uma página própria, direto no navegador, sem instalar nada."; }
-    var abrir = document.createElement("a");
-    abrir.className = "botao";
-    abrir.href = LINK_JOGO;
-    abrir.target = "_blank";
-    abrir.rel = "noopener";
-    abrir.textContent = "Abrir o jogo";
-    abrir.style.marginTop = "18px";
-    aviso.appendChild(abrir);
-    var botoes = document.querySelectorAll("a.botao[href='#jogar']");
-    for (var i = 0; i < botoes.length; i++) {
-      botoes[i].href = LINK_JOGO;
-      botoes[i].target = "_blank";
-      botoes[i].rel = "noopener";
-    }
+    jogoCarregado = false;
   }
+
+  function abrirJogo() {
+    if (!JOGO_URL || !tela || !hub || !areaJogo) { return; }
+    hub.hidden = true;
+    areaJogo.hidden = false;
+    carregarJogo();
+    window.scrollTo(0, 0);
+  }
+
+  function voltarAosJogos() {
+    descarregarJogo();
+    if (areaJogo) { areaJogo.hidden = true; }
+    if (hub) { hub.hidden = false; }
+    window.scrollTo(0, 0);
+  }
+
+  if (cartao) { cartao.addEventListener("click", abrirJogo); }
 
   var alvo = document.getElementById("lista-novidades");
   if (!alvo) { return; }
